@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@layer utilities{
+  .gradientA{
+    background: #517FF6;
+background: -webkit-linear-gradient(180deg, rgba(81, 127, 246, 1) 0%, rgba(37, 54, 99, 1) 100%);
+background: -moz-linear-gradient(180deg, rgba(81, 127, 246, 1) 0%, rgba(37, 54, 99, 1) 100%);
+background: linear-gradient(180deg, rgba(81, 127, 246, 1) 0%, rgba(37, 54, 99, 1) 100%);
+filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#517FF6", endColorstr="#253663", GradientType=0);
+  }
+}
+.background{
+  @apply  w-full h-screen flex items-center justify-center
+}
+.smlBtn{
+  @apply bg-white/75 rounded-lg min-h-9 min-w-12 text-center border-none text-gray-700 font-medium px-6
+   py-3
+}
+.card{ 
+  @apply  bg-white/50 backdrop-blur-lg  p-8 w-full max-w-180 rounded-4xl min-h-120
+}
+.input{
+  @apply min-w-7 border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 mx-3
+}
+.inputHeading{
+  @apply block text-sm mb-1 mx-3
+}
+
+.add2_form_inputElements{
+  @apply w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400
+}
+
+.filterButtons{
+  @apply px-6 py-2 rounded-full font-medium transition
+}
