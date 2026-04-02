@@ -14,8 +14,8 @@ const Task = new Schema({
   priority: {
     type: String,
     set:(val)=> val.charAt(0).toUpperCase() + val.slice(1),
-     enum: ["Easy", "Medium", "High"],
-     required: true,
+    enum: ["Easy", "Medium", "High"],
+    required: true,
   },
   fullfilment: {
     type: Number,
