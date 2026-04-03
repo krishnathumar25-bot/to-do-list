@@ -26,8 +26,6 @@ app.get('/tasks', async (req, res) => {
 
 app.post('/tasks',async (req,res)=>{
     console.log(req.body);
-
-    
     try{
         const data= req.body
 
@@ -55,6 +53,15 @@ app.patch('/tasks/:id', async (req, res) => {
   }
 });
 
+app.delete("/tasks/:id",async (req,res)=>{
+  try{
+    const {id}= req.params;
+    await Task.findByIdAndDelete(id);
+    
+  }catch(e){
+    res.json(500).json({error:e.message})
+  }
+});
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)

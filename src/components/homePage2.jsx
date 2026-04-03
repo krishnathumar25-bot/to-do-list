@@ -20,8 +20,15 @@ const navigate = useNavigate();
     fetchTask();
   },[]);
 
-  
+  const handleDelet= async (id)=>{
+    try {
+      settasks(pre => pre.filter(task=>task._id !== id));
+      await fetch(`http://localhost:5000/tasks/${id}`, { method: 'DELETE' })
+    }catch(e){
+    console.error(e)
+  }
 
+  }
   const filteredtasks =
     filter === "all"
       ? tasks
@@ -105,11 +112,14 @@ const navigate = useNavigate();
               {filteredtasks.map((task) => (
                 <tr key={task._id}
                   className="border-b last:border-none ">
-                    
-                  <td className="px-2 py-4 font-medium">{task.TaskName}</td>
-                  <td className=" px-2 max-w-xs text-start">{task.Description}</td>
+                    {/* Task Name  */}
+                  <td className="td py-4 font-medium">{task.TaskName}</td>
+                  {/* Description */}
+                  <td className=" td max-w-xs ">{task.Description}</td>
+                    {/* Category */}
                   <td>{task.Category}</td>
-                  <td className="px-2 overflow-hidden">{new Date(task.Date).toLocaleString("en-IN",{
+                    {/* Date */}
+                  <td className="td overflow-hidden">{new Date(task.Date).toLocaleString("en-IN",{
                       day: "2-digit",
                       month: "short",
                       year: "2-digit",
@@ -117,19 +127,22 @@ const navigate = useNavigate();
                       hour12: true,
                       minute:"2-digit",
                   })}</td>
-                  <td className="px-2">
+                    {/* Priority */}
+                  <td className="td">
                     <span
-                      className={`px-2 py-1 rounded-full text-sm ${task.priority === "high"
+                      className={`td py-1 rounded-full text-sm ${task.priority === "High"
                         ? "bg-red-100 text-red-600"
-                        : task.priority === "medium"
+                        : task.priority === "Medium"
                           ? "bg-yellow-100 text-yellow-600"
                           : "bg-green-100 text-green-600"
                         }`}
                     >
                       {task.priority}
                     </span>
+
                   </td>
-                  <td className="px-2">
+                    {/* Fulfillment */}
+                  <td className="td">
                     <div className="w-24 bg-gray-300 rounded-full h-2">
                       <div
                         className="bg-blue-600 h-2 rounded-full"
@@ -140,13 +153,21 @@ const navigate = useNavigate();
                       {task.fullfilment}%
                     </span>
                   </td>
-                  <td className="px-2  ">
+                  {/* Edit Button */}
+                  <td className="td  ">
                     <button onClick={() => navigate(`/add2/${task._id}`, { state: task })}
-                      className="px-4 py-2  bg-green-500 text-white rounded-lg hover:bg-green-600 transition"
+                      className="opbtn"
                     >
                       Edit
                     </button>
 
+                  </td>
+                  {/* Delete Button */}
+                  <td className="td">
+                      <button onClick={()=> handleDelet(task._id)}
+                        className="opbtn">
+                          Delet
+                        </button>
                   </td>
                 </tr>
               ))}

@@ -22,7 +22,8 @@ const Task = new Schema({
     required: true,
     default: 0,
   },
-  status: Boolean
+  status:Boolean
+  
 });
 
 export default mongoose.model("Task", Task)
