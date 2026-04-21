@@ -14,13 +14,15 @@ const port = 5000
 
 app.use(express.json())
 app.use(cors())
+app.use(express.urlencoded({extended:true}))
+
 
 app.get('/tasks', async (req, res) => {
   try{
     const tasks = await Task.find();
-    res.json(tasks);
+    res.status(200).json(tasks);
   }catch(err){
-    res.status(500).json({error:err.messa})
+    res.status(500).json({error:err.message})
   }
 })
 
@@ -29,14 +31,11 @@ app.post('/tasks',async (req,res)=>{
     try{
         const data= req.body
 
-        const newTask = await Task.create({...data,
-          
-          status: data.fullfilment ===100? true: false
-        });
-        res.json(newTask)
-    }catch(e){
-        console.log(e)
-        res.status(500).json({ error: e.message })
+        const newTask = await Task.create({...data});
+        res.status(201).json(newTask)
+    }catch(err){
+        console.log(err)
+        res.status(500).json({ error: err.message })
     }
 })
 
@@ -44,10 +43,8 @@ app.patch('/tasks/:id', async (req, res) => {
   try {
     const data = req.body;
     const updatedTask = await Task.findByIdAndUpdate(req.params.id, {
-      ...data,
-      status: data.fullfilment ===100? true: false
-    }, { returnDocument: 'after' });
-    res.json(updatedTask);
+      ...data}, { returnDocument: 'after' });
+    res.status(200).json(updatedTask)
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -58,8 +55,8 @@ app.delete("/tasks/:id",async (req,res)=>{
     const {id}= req.params;
     await Task.findByIdAndDelete(id);
     
-  }catch(e){
-    res.json(500).json({error:e.message})
+  }catch(err){
+    res.json(500).json({error:err.message})
   }
 });
 

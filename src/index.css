@@ -39,5 +39,20 @@ filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#517FF6", endC
 }
 
 .opbtn{
-  @apply px-4 py-2  bg-green-500 text-white rounded-lg hover:bg-green-600 transition
+  @apply px-4 py-2   text-white rounded-lg 
+}
+.errors{
+  @apply text-red-500 text-sm
+}
+
+@theme{
+  --breakpoint-button:400px;
+}
+
+.trow{
+  @apply p-3
+}
+
+.addbtn:hover{
+  @apply scale-105 transition-transform duration-300 bg-gradient-to-br from-blue-400 via-blue-500 to-blue-700 rounded-lg p-3
 }

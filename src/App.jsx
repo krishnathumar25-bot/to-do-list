@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import HomePage2 from './components/homePage2'
 import Add2 from './components/add2'
@@ -21,19 +20,16 @@ function AppRouter() {
         element={<Add2 />}
         />
 
+        <Route
+        path='/*'
+        element='Page Not Found'
+        />
+
       </Routes>
     </BrowserRouter>
   )
 }
 
-// function App() {
-//   const [currentPage, setCurrentPage] = useState('addToDo')
 
-//   return (
-//     <>
-//      
-//     </>
-//   )
-// }
 
 export default AppRouter

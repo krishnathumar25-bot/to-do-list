@@ -21,8 +21,8 @@ const homePage = () => {
             {/* //upper */}
             <div className='inline-flex gap-3 w-full justify-between items-center'>
               {/* //upper left */}
-              <div className=' '>
-                <button className='bg-white/75 rounded-lg min-h-9 min-w-50 text-center border-none text-gray-700 font-medium px-6 py-3'><Link to="/addToDo" className="text-black font-bold text-xl">add to do</Link>
+              <div className='hover:scale-105 transition-transform duration-300 bg-gradient-to-br from-blue-400 via-blue-500 to-blue-700 rounded-lg p-3 '>
+                <button className='bg-white/75 rounded-lg min-h-9 min-w-50 text-center border-none text-gray-700 font-medium px-6 py-3 '><Link to="/addToDo" className="text-black font-bold text-xl">add to do</Link>
 
                 </button>
               </div>

@@ -7,7 +7,7 @@ const navigate = useNavigate();
   const [tasks, settasks] = useState([]);
 
   useEffect(() => {
-    const fetchTask = async () => {
+     (async () => {
       try {
         const req = await fetch("http://localhost:5000/tasks");
         const data = await req.json();
@@ -16,8 +16,8 @@ const navigate = useNavigate();
       } catch (err) {
         console.log(err);
       }
-    };
-    fetchTask();
+    })()
+    
   },[]);
 
   const handleDelet= async (id)=>{
@@ -41,7 +41,7 @@ const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-linear-to-r from-blue-500 to-indigo-500 flex items-center justify-center p-6">
 
-      <div className="bg-white/30 backdrop-blur-lg w-full max-w-6xl rounded-3xl p-8 shadow-xl">
+      <div className="bg-white/30 backdrop-blur-lg w-full max-w-6xl rounded-3xl p-3 sm:p-8 shadow-xl">
 
         {/* Title */}
         <h1 className="text-3xl font-bold text-center text-white mb-8">
@@ -51,21 +51,22 @@ const navigate = useNavigate();
         </h1>
 
         {/* Top Controls */}
-        <div className="flex flex-wrap gap-4 justify-center mb-8 overflow-auto">
+        <div className="flex flex-wrap gap-4 justify-center mb-8 overflow-auto ">
+          
           <Link to="/add2" >
-            <button className="px-6 py-3 rounded-full bg-white/80 focus:outline-none w-72 text-black font-bold text-xl "
+            <button className="px-6 py-3 rounded-full bg-white/80 focus:outline-none w-72 text-black font-bold text-xl addbtn "
 
             >
               Add New To-Do
             </button>
           </Link>
 
-          <div className="flex gap-3 ">
+          <div className="flex gap-3 flex-col button:flex-row">
             <button
               onClick={() => setFilter("all")}
               className={`filterButtons ${filter === "all"
-                ? "bg-blue-600 text-white"
-                : "bg-white text-gray-700"
+                ? "bluebtn"
+                : "whitebtn"
                 }`}
             >
               All
@@ -74,8 +75,8 @@ const navigate = useNavigate();
             <button
               onClick={() => setFilter("pending")}
               className={`filterButtons ${filter === "pending"
-                ? "bg-blue-600 text-white"
-                : "bg-white text-gray-700"
+                ? "bluebtn"
+                : "whitebtn"
                 }`}
             >
               Pending
@@ -84,8 +85,8 @@ const navigate = useNavigate();
             <button
               onClick={() => setFilter("completed")}
               className={`filterButtons ${filter === "completed"
-                ? "bg-blue-600 text-white"
-                : "bg-white text-gray-700"
+                ? "bluebtn"
+                : "whitebtn"
                 }`}
             >
               Completed
@@ -93,23 +94,28 @@ const navigate = useNavigate();
           </div>
         </div>
 
-        {/* Table */}
+                
+        {/* Tasks */}
         <div className="bg-white/80 rounded-2xl p-6 overflow-x-auto text-center ">
-          <table className="w-full  ">
+        { tasks.length===0 ? 
+                 <h1 className="text-center font-bold text-gray-700 text-3xl"> no tasks yet</h1>
+                 :
+                //  table
+          <table className="w-full ">
             <thead>
-              <tr className="text-gray-700 font-semibold border-b ">
-                <th className="py-3">Task</th>
-                <th>Description</th>
-                <th>Category</th>
-                <th >Date</th>
-                <th>Priority</th>
-                <th>Fulfillment</th>
+              <tr className="text-gray-700 font-semibold border-b p-4">
+                <th className="trow">Task</th>
+                <th className="trow">Description</th>
+                <th className="trow">Category</th>
+                <th className="trow">Date</th>
+                <th className="trow">Priority</th>
+                <th className="trow">Fulfillment</th>
                 <th ></th>
                 <th></th>
               </tr>
             </thead>
             <tbody className="">
-              {filteredtasks.map((task) => (
+              { filteredtasks.map((task) => (
                 <tr key={task._id}
                   className="border-b last:border-none ">
                     {/* Task Name  */}
@@ -128,7 +134,7 @@ const navigate = useNavigate();
                       minute:"2-digit",
                   })}</td>
                     {/* Priority */}
-                  <td className="td">
+                  <td className={`td`}>
                     <span
                       className={`td py-1 rounded-full text-sm ${task.priority === "High"
                         ? "bg-red-100 text-red-600"
@@ -156,7 +162,7 @@ const navigate = useNavigate();
                   {/* Edit Button */}
                   <td className="td  ">
                     <button onClick={() => navigate(`/add2/${task._id}`, { state: task })}
-                      className="opbtn"
+                      className="opbtn bg-green-500 hover:bg-green-600 transition"
                     >
                       Edit
                     </button>
@@ -165,14 +171,15 @@ const navigate = useNavigate();
                   {/* Delete Button */}
                   <td className="td">
                       <button onClick={()=> handleDelet(task._id)}
-                        className="opbtn">
-                          Delet
+                        className="opbtn bg-red-600 hover:bg-red-700 transition">
+                          Delete
                         </button>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
+          }
         </div>
 
       </div>
